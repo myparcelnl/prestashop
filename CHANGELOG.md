@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.12.0](https://github.com/myparcelnl/prestashop/compare/v5.11.2...v5.12.0) (2026-12-09)
+
+### :sparkles: New Features
+
+* **admin:** show the chosen pickup location of an order ([#823](https://github.com/myparcelnl/prestashop/issues/823)) ([1aa7c84](https://github.com/myparcelnl/prestashop/commit/1aa7c84a8b1cda7fb987fbfcfcdc2fa0d7464f0c))
+
+### :bug: Bug Fixes
+
+* **webhook:** skip shipment webhooks for orders that do not exist in the shop ([#818](https://github.com/myparcelnl/prestashop/issues/818)) ([c9bde2a](https://github.com/myparcelnl/prestashop/commit/c9bde2a40c69a69150a7ac7ab14999677159cef7))
+
 ## [5.11.2](https://github.com/myparcelnl/prestashop/compare/v5.11.1...v5.11.2) (2026-12-02)
 
 ## [5.11.1](https://github.com/myparcelnl/prestashop/compare/v5.11.0...v5.11.1) (2026-11-25)

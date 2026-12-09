@@ -1,6 +1,6 @@
 {
   "name": "myparcelnl/prestashop-module",
-  "version": "5.11.2",
+  "version": "5.12.0",
   "license": "MIT",
   "type": "prestashop-module",
   "minimum-stability": "dev",
