@@ -1,7 +1,6 @@
 # PrestaShop MyParcel Module
 
 [![Latest stable release](https://img.shields.io/github/v/release/myparcelnl/prestashop?labelColor=white&label=Latest%20release)](https://github.com/myparcelnl/prestashop/releases/latest)
-[![Latest release candidate release](https://img.shields.io/github/v/release/myparcelnl/prestashop?filter=*-rc.*)](https://myparcelnl.github.io/github-release-linker?repo=myparcelnl/prestashop&tag=beta)
 ![Supported PrestaShop Version](https://img.shields.io/badge/Prestashop-%3E%3D8.2-gray?labelColor=DF0067&logo=prestashop)
 ![Supported PHP Version](https://img.shields.io/badge/PHP-%3E=8.3-B0B3D6?labelColor=white&logo=php)
 
