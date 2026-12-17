@@ -19,11 +19,10 @@ class MyparcelnlCartDeliveryOptions extends AbstractEntity implements EntityWith
     use HasTimestamps;
 
     /**
-     * @var int
      * @ORM\Id
      * @ORM\Column(name="cart_id", type="integer")
      */
-    private $cartId;
+    private ?int $cartId = null;
 
     public static function getTable(): string
     {

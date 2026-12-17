@@ -6,20 +6,11 @@ namespace MyParcelNL\PrestaShop\Migration\Util;
 
 final class MigratableValue
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Migration\Util\ValueModifierInterface
-     */
-    private $modifier;
+    private ValueModifierInterface $modifier;
 
-    /**
-     * @var string
-     */
-    private $source;
+    private string $source;
 
-    /**
-     * @var string
-     */
-    private $target;
+    private string $target;
 
     /**
      * @param  string                                                       $source

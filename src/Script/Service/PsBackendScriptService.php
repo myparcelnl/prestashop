@@ -33,8 +33,8 @@ final class PsBackendScriptService extends PsScriptService implements PsScriptSe
     }
 
     /**
-     * No type hint: PS 1.7/8 passes AdminController, PS 9 passes LegacyControllerContextProxy.
-     * When dropping PS 1.7/8 support, type-hint to LegacyControllerContext instead.
+     * No type hint: PS 8 passes AdminController, PS 9 passes LegacyControllerContextProxy.
+     * When dropping PS 8 support, type-hint to LegacyControllerContext instead.
      *
      * @param  mixed  $controller
      * @param  string $version

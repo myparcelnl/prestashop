@@ -32,10 +32,7 @@ use MyParcelNL\PrestaShop\Repository\PsCarrierMappingRepository;
  */
 final class PsCarrierService extends PsSpecificObjectModelService implements PsCarrierServiceInterface
 {
-    /**
-     * @var \MyParcelNL\Pdk\Account\Repository\ShopCarrierConfigurationRepository
-     */
-    private $carrierMappingRepository;
+    private PsCarrierMappingRepository $carrierMappingRepository;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Contract\PsObjectModelServiceInterface $psObjectModelService
@@ -122,7 +119,7 @@ final class PsCarrierService extends PsSpecificObjectModelService implements PsC
         $psCarrierId = $this->getId($input);
         $match       = $this->carrierMappingRepository->firstWhere(MyparcelnlCarrierMapping::CARRIER_ID, $psCarrierId);
 
-        return $match ? $match->getMyparcelCarrier() : null;
+        return $match?->getMyparcelCarrier();
     }
 
     /**

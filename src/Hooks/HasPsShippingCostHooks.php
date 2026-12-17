@@ -22,10 +22,7 @@ trait HasPsShippingCostHooks
      */
     public $id_carrier;
 
-    /**
-     * @var array
-     */
-    private $cachedPrices = [];
+    private array $cachedPrices = [];
 
     /**
      * @param  \Cart|mixed $cart

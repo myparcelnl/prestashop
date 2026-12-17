@@ -76,20 +76,6 @@ trait HasPsCarrierListHooks
     }
 
     /**
-     * Hook for displaying content in the carrier list. Filtering is handled by
-     * hookActionFilterDeliveryOptionList; this hook is registered for compatibility
-     * but produces no output.
-     *
-     * @param  array $params
-     *
-     * @return string
-     */
-    public function hookDisplayCarrierList(array $params): string
-    {
-        return '';
-    }
-
-    /**
      * Returns the V2 carrier names that capabilities lists as supported for the
      * given destination country, or null if the API call failed (fail-open signal).
      *

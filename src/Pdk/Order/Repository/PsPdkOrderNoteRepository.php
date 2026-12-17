@@ -21,15 +21,9 @@ use Throwable;
 
 final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
 {
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $pdkOrderRepository;
+    private PdkOrderRepositoryInterface $pdkOrderRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsOrderServiceInterface
-     */
-    private $psOrderService;
+    private PsOrderServiceInterface $psOrderService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface              $storage

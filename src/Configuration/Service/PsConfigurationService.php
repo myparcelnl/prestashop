@@ -7,17 +7,15 @@ namespace MyParcelNL\PrestaShop\Configuration\Service;
 use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface;
 use MyParcelNL\Sdk\Support\Str;
+use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 
 /**
- * PrestaShop >= 1.7
+ * Reads and writes PrestaShop configuration values. Stores values that are not scalar as JSON.
  */
-final class Ps17PsConfigurationService implements PsConfigurationServiceInterface
+final class PsConfigurationService implements PsConfigurationServiceInterface
 {
-    /**
-     * @var \PrestaShop\PrestaShop\Adapter\Configuration
-     */
-    private $configurationService;
+    private Configuration $configurationService;
 
     public function __construct()
     {

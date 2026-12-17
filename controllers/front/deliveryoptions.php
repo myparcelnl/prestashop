@@ -54,7 +54,7 @@ class MyParcelNLDeliveryOptionsModuleFrontController extends FrontControllerCore
             ?? (function_exists('apache_request_headers') ? (apache_request_headers()['Authorization'] ?? '') : '')
             ?? '';
 
-        if (strncmp($authHeader, 'Basic ', 6) !== 0) {
+        if (! str_starts_with($authHeader, 'Basic ')) {
             return new JsonResponse(
                 ['type' => null, 'title' => 'Unauthorized', 'status' => 401, 'detail' => 'Missing or invalid Authorization header'],
                 401,

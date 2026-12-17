@@ -17,10 +17,7 @@ use Throwable;
 
 final class PsPdkSettingsRepository extends AbstractPdkSettingsRepository
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface
-     */
-    private $configurationService;
+    private PsConfigurationServiceInterface $configurationService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                             $storage

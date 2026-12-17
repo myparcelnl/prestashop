@@ -22,15 +22,9 @@ use MyParcelNL\Sdk\Services\Mapping\ApiMapperService;
 
 final class PdkDeliveryOptionsMigration extends AbstractPsPdkMigration
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Migration\Util\DataMigrator
-     */
-    private $dataMigrator;
+    private DataMigrator $dataMigrator;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderDataRepository
-     */
-    private $orderDataRepository;
+    private PsOrderDataRepository $orderDataRepository;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Repository\PsOrderDataRepository $orderDataRepository
@@ -89,8 +83,7 @@ final class PdkDeliveryOptionsMigration extends AbstractPsPdkMigration
                 }
 
                 try {
-                    $shop           = AccountSettings::getShop();
-                    $defaultCarrier = $shop ? $shop->defaultCarrier : null;
+                    $defaultCarrier = AccountSettings::getShop()?->defaultCarrier;
 
                     if ($defaultCarrier === null) {
                         return $value;

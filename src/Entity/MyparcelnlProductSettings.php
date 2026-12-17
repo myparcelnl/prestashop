@@ -19,11 +19,10 @@ class MyparcelnlProductSettings extends AbstractEntity implements EntityWithTime
     use HasTimestamps;
 
     /**
-     * @var int
      * @ORM\Id
      * @ORM\Column(name="product_id", type="integer")
      */
-    private $productId;
+    private ?int $productId = null;
 
     public static function getTable(): string
     {

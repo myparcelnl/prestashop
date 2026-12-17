@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MyParcelNL\PrestaShop\Tests\Mock;
 
-use Configuration;
 use DI\ContainerBuilder;
 use Link;
 use MyParcelNL\PrestaShop\Tests\Bootstrap\Contract\StaticMockInterface;
+use PrestaShop\PrestaShop\Adapter\Configuration;
 use Smarty;
 use stdClass;
 use function DI\get;
