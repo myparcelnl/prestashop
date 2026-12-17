@@ -30,6 +30,10 @@ module.exports = {
     },
     {
       files: ['./**/*.ts', './**/*.tsx'],
+      // Must be the same as for .vue files. Otherwise ESLint cannot parse .ts and .vue files in one run.
+      parserOptions: {
+        extraFileExtensions: ['.vue'],
+      },
       extends: ['@myparcel-dev/eslint-config-prettier-typescript', '@myparcel-dev/eslint-config-import'],
       rules: {
         'class-methods-use-this': 'off',
