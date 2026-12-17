@@ -50,7 +50,9 @@ abstract class MockPsContext extends BaseMock implements StaticMockInterface
 
         $this->link     = new Link();
         $this->smarty   = new Smarty();
-        $this->language = new \Language(1);
+
+        $this->language     = new \Language(1);
+        $this->language->id = 1;
 
         $this->cart = new \Cart();
         $this->cart->id = 1;

@@ -10,6 +10,7 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use MyParcelNL\PrestaShop\Pdk\Api\Adapter\Guzzle7ClientAdapter;
 use MyParcelNL\PrestaShop\Tests\Uses\UsesMockPsPdkInstance;
+use Psr\Http\Message\ResponseInterface;
 use function MyParcelNL\Pdk\Tests\usesShared;
 
 usesShared(new UsesMockPsPdkInstance());
@@ -47,4 +48,21 @@ it('does not throw on non-2xx responses (http_errors disabled)', function () {
 
     expect($response->getStatusCode())->toBe(401)
         ->and($response->getBody())->toBe('{"error":"unauthorized"}');
+});
+
+it('passes the method to guzzle in uppercase', function () {
+    $client = new class extends Client {
+        public string $method = '';
+
+        public function request(string $method, $uri = '', array $options = []): ResponseInterface
+        {
+            $this->method = $method;
+
+            return new Response();
+        }
+    };
+
+    (new Guzzle7ClientAdapter($client))->doRequest('post', 'https://api.example.test/resource');
+
+    expect($client->method)->toBe('POST');
 });

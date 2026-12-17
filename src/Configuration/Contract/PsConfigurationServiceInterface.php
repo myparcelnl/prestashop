@@ -30,7 +30,7 @@ interface PsConfigurationServiceInterface
      *
      * @return mixed
      */
-    public function get(string $key, $default = null, ShopConstraint $shopConstraint = null);
+    public function get(string $key, $default = null, ?ShopConstraint $shopConstraint = null);
 
     /**
      * Check if a configuration entry exists
@@ -40,7 +40,7 @@ interface PsConfigurationServiceInterface
      *
      * @return bool
      */
-    public function has(string $key, ShopConstraint $shopConstraint = null): bool;
+    public function has(string $key, ?ShopConstraint $shopConstraint = null): bool;
 
     /**
      * Set a configuration entry to a new value.
@@ -51,5 +51,5 @@ interface PsConfigurationServiceInterface
      *
      * @return void
      */
-    public function set(string $key, $value, ShopConstraint $shopConstraint = null): void;
+    public function set(string $key, $value, ?ShopConstraint $shopConstraint = null): void;
 }

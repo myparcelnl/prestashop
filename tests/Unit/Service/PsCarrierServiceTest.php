@@ -23,7 +23,6 @@ use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\PrestaShop\psFactory;
 use function MyParcelNL\PrestaShop\setupAccountAndCarriers;
 use function MyParcelNL\PrestaShop\setupCarrierActiveSettings;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UsesMockPsPdkInstance());
 
@@ -37,26 +36,24 @@ function doSnapshotTest(Collection $carrierMappings, Collection $psCarriers): vo
 
     expect($errorLogs)->toBe([]);
 
-    assertMatchesJsonSnapshot(
-        json_encode([
-            'psCarriers'      => $psCarriers
-                ->map(function (array $data) {
-                    $id        = $data['id'];
-                    $psCarrier = new PsCarrier($id);
+    expect([
+        'psCarriers'      => $psCarriers
+            ->map(function (array $data) {
+                $id        = $data['id'];
+                $psCarrier = new PsCarrier($id);
 
-                    $zones = (new Collection($psCarrier->getZones()))->values();
+                $zones = (new Collection($psCarrier->getZones()))->values();
 
-                    return array_merge($data, [
-                        'zones'        => $zones->toArrayWithoutNull(),
-                        'rangeWeights' => (new Collection(RangeWeight::getRanges($id)))->toArrayWithoutNull(),
-                        'rangePrices'  => (new Collection(RangePrice::getRanges($id)))->toArrayWithoutNull(),
-                    ]);
-                })
-                ->values()
-                ->toArrayWithoutNull(),
-            'carrierMappings' => $carrierMappings->toArrayWithoutNull(),
-        ])
-    );
+                return array_merge($data, [
+                    'zones'        => $zones->toArrayWithoutNull(),
+                    'rangeWeights' => (new Collection(RangeWeight::getRanges($id)))->toArrayWithoutNull(),
+                    'rangePrices'  => (new Collection(RangePrice::getRanges($id)))->toArrayWithoutNull(),
+                ]);
+            })
+            ->values()
+            ->toArrayWithoutNull(),
+        'carrierMappings' => $carrierMappings->toArrayWithoutNull(),
+    ])->toMatchSnapshot();
 }
 
 it('creates carriers on account update', function () {

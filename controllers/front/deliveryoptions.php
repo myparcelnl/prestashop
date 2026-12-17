@@ -42,7 +42,7 @@ class MyParcelNLDeliveryOptionsModuleFrontController extends FrontControllerCore
         }
 
         $request = Request::createFromGlobals();
-        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS);
+        $handler = Pdk::get(EndpointRegistry::DELIVERY_OPTIONS->value);
 
         return $handler->handle($request);
     }

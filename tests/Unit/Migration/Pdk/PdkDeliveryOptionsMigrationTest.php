@@ -146,10 +146,10 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
 })
     ->with([
         'defaults' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier' => 'postnl',
             ],
-            'extra_options'     => [],
+            'extraOptions'    => [],
 
             'result' => [
                 DeliveryOptions::CARRIER => 'POSTNL',
@@ -157,12 +157,12 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'dhlforyou with delivery date' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier'      => 'dhlforyou',
                 'date'         => '2077-04-07T00:00:00.000Z',
                 'deliveryType' => 'morning',
             ],
-            'extra_options'     => [],
+            'extraOptions'    => [],
 
             'result' => [
                 DeliveryOptions::CARRIER       => 'DHL_FOR_YOU',
@@ -172,10 +172,10 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'different label amount' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier' => 'postnl',
             ],
-            'extra_options'     => [
+            'extraOptions'    => [
                 'labelAmount' => 5,
             ],
 
@@ -186,7 +186,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'all shipment options enabled' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier'         => 'dhlforyou',
                 'shipmentOptions' => [
                     'signature'         => true,
@@ -201,7 +201,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
                     'extra_assurance'   => true,
                 ],
             ],
-            'extra_options'     => [],
+            'extraOptions'    => [],
 
             'result' => [
                 DeliveryOptions::CARRIER          => 'DHL_FOR_YOU',
@@ -220,7 +220,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'all shipment options disabled' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier'         => 'dhlforyou',
                 'shipmentOptions' => [
                     'signature'         => false,
@@ -235,7 +235,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
                     'extra_assurance'   => false,
                 ],
             ],
-            'extra_options'     => [],
+            'extraOptions'    => [],
 
             'result' => [
                 DeliveryOptions::CARRIER          => 'DHL_FOR_YOU',
@@ -254,7 +254,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'pickup location' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier'        => 'dhlforyou',
                 'pickupLocation' => [
                     'box_number'        => 'box_number',
@@ -271,7 +271,7 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
                     'retail_network_id' => 'retail_network_id',
                 ],
             ],
-            'extra_options'     => [],
+            'extraOptions'    => [],
 
             'result' => [
                 DeliveryOptions::CARRIER         => 'DHL_FOR_YOU',
@@ -293,14 +293,14 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'unknown values replaced with defaults' => [
-            'delivery_settings' => [
+            'deliverySettings' => [
                 'carrier'         => 'unknown',
                 'deliveryType'    => 'unknown',
                 'packageType'     => 'unknown',
                 'isPickup'        => 'unknown',
                 'shipmentOptions' => 'unknown',
             ],
-            'extra_options'     => [
+            'extraOptions'    => [
                 'labelAmount'        => 'unknown',
                 'digitalStampWeight' => 'unknown',
             ],
@@ -314,8 +314,8 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'invalid value in delivery settings' => [
-            'delivery_settings' => null,
-            'extra_options'     => [],
+            'deliverySettings' => null,
+            'extraOptions'    => [],
 
             // Use defaults but remove label description
             'result'            => [
@@ -326,8 +326,8 @@ it('migrates delivery options to pdk', function ($deliverySettings, $extraOption
         ],
 
         'invalid value in extra options' => [
-            'delivery_settings' => [],
-            'extra_options'     => false,
+            'deliverySettings' => [],
+            'extraOptions'    => false,
             'result'            => [],
         ],
     ]);

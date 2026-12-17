@@ -42,7 +42,7 @@ final class Ps17PsConfigurationService implements PsConfigurationServiceInterfac
      *
      * @return mixed
      */
-    public function get(string $key, $default = null, ShopConstraint $shopConstraint = null)
+    public function get(string $key, $default = null, ?ShopConstraint $shopConstraint = null)
     {
         $value = $this->configurationService->get($key, $default, $shopConstraint);
 
@@ -59,7 +59,7 @@ final class Ps17PsConfigurationService implements PsConfigurationServiceInterfac
      *
      * @return bool
      */
-    public function has(string $key, ShopConstraint $shopConstraint = null): bool
+    public function has(string $key, ?ShopConstraint $shopConstraint = null): bool
     {
         return $this->configurationService->has($key, $shopConstraint);
     }
@@ -72,7 +72,7 @@ final class Ps17PsConfigurationService implements PsConfigurationServiceInterfac
      * @return void
      * @throws \Exception
      */
-    public function set(string $key, $value, ShopConstraint $shopConstraint = null): void
+    public function set(string $key, $value, ?ShopConstraint $shopConstraint = null): void
     {
         $storableValue = is_scalar($value) ? $value : json_encode($value);
 

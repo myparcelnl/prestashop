@@ -62,7 +62,7 @@ abstract class AbstractPsMigration implements MigrationInterface
      * @return \MyParcelNL\Pdk\Base\Support\Collection
      * @throws \PrestaShopDatabaseException
      */
-    protected function getAllRows(string $from, callable $callback = null): Collection
+    protected function getAllRows(string $from, ?callable $callback = null): Collection
     {
         $query = new DbQuery();
         $query

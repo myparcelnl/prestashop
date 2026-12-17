@@ -38,7 +38,6 @@ use function MyParcelNL\Pdk\Tests\factory;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\PrestaShop\psFactory;
 use function MyParcelNL\PrestaShop\setupAccountAndCarriers;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UsesMockPsPdkInstance());
 
@@ -59,19 +58,17 @@ it('creates a valid pdk order', function (OrderFactory $orderFactory) {
 
     $pdkOrder = $orderRepository->get($psOrder);
 
-    assertMatchesJsonSnapshot(
-        json_encode(
-            Arr::except(
-                $pdkOrder->toArrayWithoutNull(),
-                [
-                    'deliveryOptions.carrier.capabilities',
-                    'deliveryOptions.carrier.returnCapabilities',
-                    'deliveryOptions.carrier.inboundFeatures',
-                    'deliveryOptions.carrier.outboundFeatures',
-                ]
-            )
+    expect(
+        Arr::except(
+            $pdkOrder->toArrayWithoutNull(),
+            [
+                'deliveryOptions.carrier.capabilities',
+                'deliveryOptions.carrier.returnCapabilities',
+                'deliveryOptions.carrier.inboundFeatures',
+                'deliveryOptions.carrier.outboundFeatures',
+            ]
         )
-    );
+    )->toMatchSnapshot();
 })->with([
     'simple order' => function () {
         return psFactory(Order::class);
