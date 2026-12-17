@@ -9,7 +9,7 @@ class TransformValue implements ValueModifierInterface
     /**
      * @var callable-string|callable
      */
-    private $transformer;
+    private mixed $transformer;
 
     /**
      * @param  callable-string|callable $transformer

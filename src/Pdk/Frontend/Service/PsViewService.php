@@ -67,14 +67,16 @@ final class PsViewService extends AbstractViewService
         // PS 9 uses Symfony routing; the legacy Dispatcher no longer resolves the controller name
         // for Symfony-routed pages. Check the _legacy_controller request attribute first.
         try {
-            $request = Pdk::get('getPsService')('request_stack')->getCurrentRequest();
-            $legacyController = $request ? $request->attributes->get('_legacy_controller') : null;
+            $legacyController = Pdk::get('getPsService')('request_stack')
+                ->getCurrentRequest()
+                ?->attributes
+                ->get('_legacy_controller');
 
             if ($legacyController) {
                 return $legacyController;
             }
         } catch (\Throwable $e) {
-            // request_stack may not be available on PS 1.7/8
+            // The front office container of PS 8 has no request_stack.
         }
 
         $dispatcher = Dispatcher::getInstance();

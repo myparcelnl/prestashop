@@ -41,16 +41,14 @@ function insertValidWebserviceAccount(): void
 }
 
 /**
- * Pre-seed an empty MyparcelnlOrderData entity so getOrderData() does not trigger
- * the getFromCart() path (which calls persist() → MockPsEntities::add() → dynamic property assignment).
+ * Pre-seed an empty MyparcelnlOrderData entity so getOrderData() does not trigger the getFromCart() path.
  */
 function seedOrderDataEntity(int $orderId): void
 {
     $entity = new MyparcelnlOrderData();
     $entity->setOrderId($orderId);
     $entity->setData('{}');
-    // Use update() directly to avoid MockItems::add() which assigns $object->id (deprecated in PHP 8.2+).
-    MockPsEntities::update($entity);
+    MockPsEntities::add($entity);
 }
 
 /**

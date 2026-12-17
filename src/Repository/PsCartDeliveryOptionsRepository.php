@@ -12,5 +12,5 @@ use MyParcelNL\PrestaShop\Entity\MyparcelnlCartDeliveryOptions;
 final class PsCartDeliveryOptionsRepository extends
     AbstractPsObjectRepository
 {
-    protected $entity = MyparcelnlCartDeliveryOptions::class;
+    protected string $entity = MyparcelnlCartDeliveryOptions::class;
 }

@@ -15,10 +15,9 @@ use Doctrine\ORM\Mapping as ORM;
 trait HasCreatedTimestamps
 {
     /**
-     * @var \DateTime
      * @ORM\Column(type="datetime")
      */
-    private $dateAdd;
+    private ?DateTime $dateAdd = null;
 
     public function getDateAdd(): ?DateTime
     {

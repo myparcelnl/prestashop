@@ -15,10 +15,7 @@ use PrestaShop\PrestaShop\Adapter\Entity\Country;
 
 class PsPdkCartRepository extends AbstractPdkCartRepository
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Pdk\Product\Repository\PsPdkProductRepository
-     */
-    private $productRepository;
+    private PsPdkProductRepository $productRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                   $storage

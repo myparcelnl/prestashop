@@ -20,20 +20,11 @@ use Order;
  */
 final class PsOrderService extends PsSpecificObjectModelService implements PsOrderServiceInterface
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsCartDeliveryOptionsRepository
-     */
-    private $psCartDeliveryOptionsRepository;
+    private PsCartDeliveryOptionsRepository $psCartDeliveryOptionsRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderDataRepository
-     */
-    private $psOrderDataRepository;
+    private PsOrderDataRepository $psOrderDataRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsCarrierServiceInterface
-     */
-    private $psCarrierService;
+    private PsCarrierServiceInterface $psCarrierService;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Contract\PsObjectModelServiceInterface     $psObjectModelService

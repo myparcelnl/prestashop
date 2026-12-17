@@ -9,10 +9,7 @@ use MyParcelNL\Sdk\Services\Mapping\ApiMapperService;
 
 final class ToDeliveryTypeName extends TransformValue
 {
-    /**
-     * @var mixed
-     */
-    private $defaultValue;
+    private mixed $defaultValue;
 
     /**
      * @param  mixed $defaultValue

@@ -28,39 +28,18 @@ use PrestaShopCollection;
 
 final class PsPdkOrderRepository extends AbstractPdkOrderRepository implements PdkOrderRepositoryInterface
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Pdk\Product\Repository\PsPdkProductRepository
-     */
-    protected $productRepository;
+    protected PsPdkProductRepository $productRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Pdk\Base\Adapter\PsAddressAdapter
-     */
-    private $addressAdapter;
+    private PsAddressAdapter $addressAdapter;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface
-     */
-    private $currencyService;
+    private CurrencyServiceInterface $currencyService;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsOrderServiceInterface
-     */
-    private $psOrderService;
+    private PsOrderServiceInterface $psOrderService;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderShipmentRepository
-     */
-    private $psOrderShipmentRepository;
+    private PsOrderShipmentRepository $psOrderShipmentRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderDataRepository
-     */
-    private $psOrderDataRepository;
+    private PsOrderDataRepository $psOrderDataRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Service\PsProductService
-     */
     private PsProductService $psProductService;
 
     /**
@@ -472,7 +451,7 @@ final class PsPdkOrderRepository extends AbstractPdkOrderRepository implements P
     {
         $date = trim((string) $dateAdd);
 
-        return '' === $date || 0 === strpos($date, '0000-00-00') ? null : $date;
+        return '' === $date || str_starts_with($date, '0000-00-00') ? null : $date;
     }
 
     /**

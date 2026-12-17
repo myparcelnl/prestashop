@@ -21,6 +21,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 class FrameworkBundleAdminController extends AbstractController { }
 
+namespace PrestaShop\PrestaShop\Adapter;
+
+use MyParcelNL\PrestaShop\Tests\Mock\MockPsConfiguration;
+
+class Configuration extends MockPsConfiguration { }
+
 namespace PrestaShop\PrestaShop\Core\Grid\Column;
 
 use MyParcelNL\PrestaShop\Tests\Mock\BaseMock;

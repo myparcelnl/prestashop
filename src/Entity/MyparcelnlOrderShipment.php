@@ -19,17 +19,15 @@ class MyparcelnlOrderShipment extends AbstractEntity implements EntityWithTimest
     use HasTimestamps;
 
     /**
-     * @var int
      * @ORM\Column(name="order_id", type="integer")
      */
-    private $orderId;
+    private ?int $orderId = null;
 
     /**
-     * @var int
      * @ORM\Id
      * @ORM\Column(name="shipment_id", type="integer")
      */
-    private $shipmentId;
+    private ?int $shipmentId = null;
 
     public static function getTable(): string
     {

@@ -73,7 +73,7 @@ abstract class AbstractPsModelFactory extends AbstractPsFactory
      *
      * @return int
      */
-    protected function getNextId(string $key = null): int
+    protected function getNextId(?string $key = null): int
     {
         $key = $key ?? $this->getClass();
 

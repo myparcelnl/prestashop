@@ -14,7 +14,7 @@ abstract class AbstractAdminController extends FrameworkBundleAdminController
 {
     public function __construct()
     {
-        // FrameworkBundleAdminController had a constructor in PS 1.7/8 but it was removed in PS 9.
+        // FrameworkBundleAdminController has a constructor in PS 8, but not in PS 9.
         if (method_exists(parent::class, '__construct')) {
             parent::__construct();
         }

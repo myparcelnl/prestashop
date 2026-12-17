@@ -7,10 +7,7 @@ namespace MyParcelNL\PrestaShop\Service;
 class TwigService
 {
 
-    /**
-     * @var false|object
-     */
-    private $twig;
+    private object|false|null $twig;
 
     /**
      * @param  \MyParcelNL $module

@@ -22,17 +22,11 @@ abstract class AbstractPsObjectRepository implements PsObjectRepositoryInterface
     /**
      * @var class-string<T>
      */
-    protected $entity;
+    protected string $entity;
 
-    /**
-     * @var \Doctrine\ORM\EntityManager
-     */
-    protected $entityManager;
+    protected ?\Doctrine\ORM\EntityManager $entityManager = null;
 
-    /**
-     * @var \Doctrine\ORM\EntityRepository
-     */
-    protected $entityRepository;
+    protected ?\Doctrine\ORM\EntityRepository $entityRepository = null;
 
     /**
      * Lazy-loads the entity manager. PrestaShop 9 registers module Doctrine entities at Symfony container compilation
