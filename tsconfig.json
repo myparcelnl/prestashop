@@ -6,5 +6,7 @@
       "@myparcel-prestashop/backend-*": ["./views/js/backend/*/src"]
     }
   },
-  "include": ["./**/*"]
+  "include": ["./**/*"],
+  // Replaces the exclude of tsconfig.base.json, which leaves out the test files. ESLint needs them here.
+  "exclude": ["./**/node_modules", "./**/dist", "./vendor"]
 }

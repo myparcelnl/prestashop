@@ -16,8 +16,5 @@ minimumReleaseAgeExclude:
   - '@myparcel-eslint/*'
   - '@myparcel-pdk/*'
 
-overrides:
-  eslint-plugin-prettier: ^4.2.1
-
 packages:
   - 'views/js/**/*'
