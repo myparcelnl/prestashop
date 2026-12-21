@@ -48,7 +48,7 @@ namespace Doctrine\ORM;
 use Exception;
 use MyParcelNL\PrestaShop\Tests\Mock\BaseMock;
 
-class EntityManager extends BaseMock { }
+class EntityManager extends BaseMock implements EntityManagerInterface { }
 
 class EntityRepository extends BaseMock { }
 

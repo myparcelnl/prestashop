@@ -24,7 +24,7 @@ abstract class AbstractPsObjectRepository implements PsObjectRepositoryInterface
      */
     protected string $entity;
 
-    protected ?\Doctrine\ORM\EntityManager $entityManager = null;
+    protected ?\Doctrine\ORM\EntityManagerInterface $entityManager = null;
 
     protected ?\Doctrine\ORM\EntityRepository $entityRepository = null;
 
@@ -33,7 +33,7 @@ abstract class AbstractPsObjectRepository implements PsObjectRepositoryInterface
      * time via ModulesDoctrineCompilerPass. During first install the module is not yet registered, so eagerly resolving
      * the entity manager in the constructor would fail with a missing namespace error.
      */
-    protected function getEntityManager(): \Doctrine\ORM\EntityManager
+    protected function getEntityManager(): \Doctrine\ORM\EntityManagerInterface
     {
         if (! $this->entityManager) {
             $this->entityManager = Pdk::get('ps.entityManager');
