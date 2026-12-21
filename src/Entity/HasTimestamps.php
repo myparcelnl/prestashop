@@ -18,10 +18,9 @@ trait HasTimestamps
     use HasCreatedTimestamps;
 
     /**
-     * @var \DateTime
      * @ORM\Column(type="datetime")
      */
-    private $dateUpd;
+    private ?DateTime $dateUpd = null;
 
     public function getDateUpd(): ?DateTime
     {

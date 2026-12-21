@@ -6,15 +6,9 @@ namespace MyParcelNL\PrestaShop\Database\Sql;
 
 final class CreateIndexSqlBuilder extends SqlBuilder
 {
-    /**
-     * @var array
-     */
-    private $columns = [];
+    private array $columns = [];
 
-    /**
-     * @var string
-     */
-    private $index;
+    private string $index;
 
     public function build(): string
     {

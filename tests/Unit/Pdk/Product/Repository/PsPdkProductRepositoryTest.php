@@ -12,7 +12,6 @@ use Product;
 use ProductFactory;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\PrestaShop\psFactory;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UsesMockPsPdkInstance());
 
@@ -25,7 +24,7 @@ it('creates a valid pdk product', function (ProductFactory $productFactory) {
 
     $pdkProduct = $productRepository->getProduct($psProduct->id);
 
-    assertMatchesJsonSnapshot(json_encode($pdkProduct->toArrayWithoutNull(), JSON_THROW_ON_ERROR));
+    expect($pdkProduct->toArrayWithoutNull())->toMatchSnapshot();
 })->with([
     'simple product'                => function () {
         return psFactory(Product::class)

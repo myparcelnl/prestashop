@@ -55,7 +55,7 @@ it('migrates carriers to pdk', function (
                 factory(PsCarrier::class)->withId(24),
             ];
         },
-        'configuration' => [
+        'configurationRows' => [
             'MYPARCELNL_POSTNL'    => '21',
             'MYPARCELNL_DHLFORYOU' => '22',
             'MYPARCELNL_BPOST'     => '24',
@@ -82,7 +82,7 @@ it('migrates carriers to pdk', function (
                 factory(PsCarrier::class)->withId(10),
             ];
         },
-        'configuration' => [
+        'configurationRows' => [
             'MYPARCELNL_DHLFORYOU' => '26',
         ],
         'expected'      => [],
@@ -97,7 +97,7 @@ it('migrates carriers to pdk', function (
                     ->withCarrierId(40),
             ];
         },
-        'configuration' => [
+        'configurationRows' => [
             'MYPARCELNL_POSTNL' => '21',
         ],
         'expected'      => [

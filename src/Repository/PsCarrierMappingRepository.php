@@ -11,5 +11,5 @@ use MyParcelNL\PrestaShop\Entity\MyparcelnlCarrierMapping;
  */
 final class PsCarrierMappingRepository extends AbstractPsObjectRepository
 {
-    protected $entity = MyparcelnlCarrierMapping::class;
+    protected string $entity = MyparcelnlCarrierMapping::class;
 }

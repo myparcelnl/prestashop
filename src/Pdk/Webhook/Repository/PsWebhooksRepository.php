@@ -14,10 +14,7 @@ use MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface
 
 class PsWebhooksRepository extends AbstractPdkWebhooksRepository
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface
-     */
-    private $configurationService;
+    private PsConfigurationServiceInterface $configurationService;
 
     public function __construct(
         StorageInterface                $storage,

@@ -6,7 +6,6 @@
     "actionOrderGridPresenterModifier",
     "actionObjectCustomerMessageAddAfter",
     "displayAdminOrderMain",
-    "displayAdminOrderLeft",
     "displayAdminOrderMainBottom",
     "actionProductUpdate",
     "displayAdminProductsExtra",
@@ -16,7 +15,6 @@
     "displayBackOfficeHeader",
     "displayHeader",
     "actionFilterDeliveryOptionList",
-    "displayCarrierList",
     "actionCarrierUpdate",
     "actionValidateOrder"
 ]

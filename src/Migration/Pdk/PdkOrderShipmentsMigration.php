@@ -12,15 +12,7 @@ use Throwable;
 
 final class PdkOrderShipmentsMigration extends AbstractPsPdkMigration
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderShipmentRepository
-     */
-    private $orderShipmentRepository;
-
-    /**
-     * @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface
-     */
-    private $pdkOrderRepository;
+    private PdkOrderRepositoryInterface $pdkOrderRepository;
 
     /**
      * @param  \MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface $pdkOrderRepository

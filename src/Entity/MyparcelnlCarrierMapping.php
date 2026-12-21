@@ -21,17 +21,15 @@ class MyparcelnlCarrierMapping extends AbstractEntity implements EntityWithTimes
     public const MYPARCEL_CARRIER = 'myparcelCarrier';
 
     /**
-     * @var int
      * @ORM\Id
      * @ORM\Column(name="carrier_id", type="integer", nullable=false, unique=true)
      */
-    private $carrierId;
+    private ?int $carrierId = null;
 
     /**
-     * @var string
      * @ORM\Column(name="myparcel_carrier", type="string", nullable=false, unique=true)
      */
-    private $myparcelCarrier;
+    private ?string $myparcelCarrier = null;
 
     public static function getTable(): string
     {

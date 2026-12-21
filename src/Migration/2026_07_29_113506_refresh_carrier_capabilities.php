@@ -24,7 +24,7 @@ return new class extends AbstractTimestampedMigration {
         $account           = $accountRepository->getAccount(true);
         // PHPStan types Account::$shops as a non-null ShopCollection, but the guard is kept
         // intentionally to stay safe against partial/corrupted account data during upgrade.
-        $shop = $account && $account->shops ? $account->shops->first() : null;
+        $shop = $account?->shops?->first();
 
         if (! $shop) {
             Logger::debug('No account or shop available; skipping carrier capabilities refresh.');

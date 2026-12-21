@@ -10,10 +10,7 @@ use MyParcelNL\Pdk\Types\Service\TriStateService;
 
 final class ToTriStateValue extends TransformValue
 {
-    /**
-     * @var string
-     */
-    private $type;
+    private string $type;
 
     public function __construct(string $type = TriStateService::TYPE_COERCED)
     {

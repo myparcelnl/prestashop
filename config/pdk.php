@@ -32,7 +32,7 @@ use MyParcelNL\Pdk\Frontend\Contract\ViewServiceInterface;
 use MyParcelNL\Pdk\Language\Contract\LanguageServiceInterface;
 use MyParcelNL\Pdk\Settings\Contract\PdkSettingsRepositoryInterface;
 use MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface;
-use MyParcelNL\PrestaShop\Configuration\Service\Ps17PsConfigurationService;
+use MyParcelNL\PrestaShop\Configuration\Service\PsConfigurationService;
 use MyParcelNL\PrestaShop\Contract\PsCarrierServiceInterface;
 use MyParcelNL\PrestaShop\Contract\PsCountryServiceInterface;
 use MyParcelNL\PrestaShop\Contract\PsObjectModelServiceInterface;
@@ -72,8 +72,7 @@ use MyParcelNL\PrestaShop\Pdk\Tax\Service\PsTaxService;
 use MyParcelNL\PrestaShop\Pdk\Webhook\Repository\PsWebhooksRepository;
 use MyParcelNL\PrestaShop\Pdk\Webhook\Service\PsWebhookService;
 use MyParcelNL\PrestaShop\Router\Contract\PsRouterServiceInterface;
-use MyParcelNL\PrestaShop\Router\Service\Ps17RouterService;
-use MyParcelNL\PrestaShop\Router\Service\Ps8RouterService;
+use MyParcelNL\PrestaShop\Router\Service\PsRouterService;
 use MyParcelNL\PrestaShop\Script\Service\PsScriptService;
 use MyParcelNL\PrestaShop\Service\PsCarrierService;
 use MyParcelNL\PrestaShop\Service\PsCountryService;
@@ -85,7 +84,6 @@ use Psr\Log\LoggerInterface;
 use function DI\factory;
 use function DI\get;
 use function DI\value;
-use function MyParcelNL\PrestaShop\psVersionFactory;
 
 return [
     'defaultCutoffTime'        => value('17:00'),
@@ -176,11 +174,8 @@ return [
     /**
      * Custom services
      */
-    PsConfigurationServiceInterface::class => get(Ps17PsConfigurationService::class),
-    PsRouterServiceInterface::class        => psVersionFactory([
-        ['class' => Ps8RouterService::class, 'version' => 8],
-        ['class' => Ps17RouterService::class],
-    ]),
+    PsConfigurationServiceInterface::class => get(PsConfigurationService::class),
+    PsRouterServiceInterface::class        => get(PsRouterService::class),
 
     /**
      * Object model services

@@ -13,7 +13,6 @@ use Throwable;
 use function expect;
 use function it;
 use function MyParcelNL\Pdk\Tests\usesShared;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UsesMockPlugin());
 
@@ -22,7 +21,7 @@ it('boots plugin', function () {
 });
 
 it('has hooks', function () {
-    assertMatchesJsonSnapshot(json_encode(Pdk::get('moduleHooks')));
+    expect(Pdk::get('moduleHooks'))->toMatchSnapshot();
 });
 
 it('installs and uninstalls module', function () {
