@@ -24,6 +24,7 @@ PrestaShop does not officially support PHP 8.3 on PrestaShop 8.2.x. We support t
   ```
 
 - Other modules may not work on PHP 8.3. Test your shop on PHP 8.3 before you upgrade the MyParcel module.
+- We fix bugs in the MyParcel module on PrestaShop 8.2. We do not fix problems in PrestaShop 8.2 or in other modules that come from running them on PHP 8.3 or newer, or bugs that occur in unsupported PHP versions.
 
 ## Important notice about third-party checkouts
 
