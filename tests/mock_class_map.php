@@ -172,6 +172,11 @@ abstract class CustomerMessageCore extends MockPsCustomerMessage { }
 
 final class CustomerMessage extends CustomerMessageCore { }
 
+/** @see \CustomerThreadCore */
+abstract class CustomerThreadCore extends ObjectModel { }
+
+final class CustomerThread extends CustomerThreadCore { }
+
 /** @see \GenderCore */
 abstract class GenderCore extends ObjectModel { }
 

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace MyParcelNL\PrestaShop\Pdk\Order\Repository;
 
+use Context;
+use Customer;
 use CustomerMessage;
+use CustomerThread;
 use DateTimeImmutable;
 use MyParcelNL\Pdk\App\Order\Collection\PdkOrderNoteCollection;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
@@ -16,8 +19,11 @@ use MyParcelNL\Pdk\Facade\Pdk;
 use MyParcelNL\Pdk\Fulfilment\Model\OrderNote;
 use MyParcelNL\Pdk\Storage\Contract\StorageInterface;
 use MyParcelNL\PrestaShop\Contract\PsOrderServiceInterface;
+use Order;
+use PrestaShopCollection;
 use RuntimeException;
 use Throwable;
+use Tools;
 
 final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
 {
@@ -47,21 +53,41 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
     }
 
     /**
+     * Adds the note as a private message to the customer thread of its order. Skips a note that the order already
+     * has: PrestaShop gives each message its own id, so the PDK cannot recognise a note that it added before.
+     *
      * @param  \MyParcelNL\Pdk\App\Order\Model\PdkOrderNote $note
      *
      * @return void
      * @throws \PrestaShopException
+     * @throws \RuntimeException
      */
     public function add(PdkOrderNote $note): void
     {
-        // create order note
+        /** @var null|\Order $order */
+        $order = $this->psOrderService->get((int) $note->orderIdentifier);
+
+        if (! $order) {
+            throw new RuntimeException(sprintf('Order "%s" could not be found', $note->orderIdentifier));
+        }
+
+        if ($this->hasMessage($order, (string) $note->note)) {
+            return;
+        }
+
+        $employee = Context::getContext()->employee;
+
         $customerMessage = new CustomerMessage();
 
-        $customerMessage->id_customer_thread = $note->orderIdentifier;
-        $customerMessage->id_employee        = 0;
+        $customerMessage->id_customer_thread = $this->getCustomerThreadId($order);
+        $customerMessage->id_employee        = $employee ? (int) $employee->id : 0;
         $customerMessage->message            = $note->note;
+        $customerMessage->private            = true;
 
         $customerMessage->save();
+
+        // The cache of getFromOrder() does not hold the new message.
+        $this->storage->delete($this->getKeyPrefix() . $order->id);
     }
 
     /**
@@ -145,6 +171,63 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
     protected function getKeyPrefix(): string
     {
         return self::class;
+    }
+
+    /**
+     * Returns the id of the customer thread of the order, and creates the thread when the order has none.
+     *
+     * @param  \Order $order
+     *
+     * @return int
+     * @throws \PrestaShopException
+     * @throws \RuntimeException
+     */
+    private function getCustomerThreadId(Order $order): int
+    {
+        // The order page of the back office shows only a thread with the order and the customer of the order.
+        $existing = (new PrestaShopCollection(CustomerThread::class))
+            ->where('id_order', '=', (int) $order->id)
+            ->where('id_customer', '=', (int) $order->id_customer)
+            ->getFirst();
+
+        if ($existing) {
+            return (int) $existing->id;
+        }
+
+        $thread = new CustomerThread();
+
+        $thread->id_contact  = 0;
+        $thread->id_customer = (int) $order->id_customer;
+        $thread->id_shop     = (int) $order->id_shop;
+        $thread->id_order    = (int) $order->id;
+        $thread->id_lang     = (int) $order->id_lang;
+        $thread->email       = (new Customer((int) $order->id_customer))->email;
+        // PrestaShop core opens a new thread as "open". A note is no question from the customer, so it must not
+        // show as an open conversation in the customer service inbox.
+        $thread->status = 'closed';
+        $thread->token  = Tools::passwdGen(12);
+
+        if (! $thread->add()) {
+            throw new RuntimeException(sprintf('Customer thread for order "%s" could not be created', $order->id));
+        }
+
+        return (int) $thread->id;
+    }
+
+    /**
+     * Checks if the order has a message with this text, in the form in which PrestaShop stores it.
+     *
+     * @param  \Order $order
+     * @param  string $message
+     *
+     * @return bool
+     */
+    private function hasMessage(Order $order, string $message): bool
+    {
+        $existing = CustomerMessage::getMessagesByOrderId((int) $order->id) ?: [];
+
+        // PrestaShop purifies the text of a message when it saves it, for example "&" becomes "&amp;".
+        return in_array(Tools::purifyHTML($message), array_column($existing, 'message'), true);
     }
 
     /**
