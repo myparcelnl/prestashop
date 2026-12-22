@@ -8,8 +8,8 @@ use ObjectModel;
 
 /**
  * Minimal stand-in for PrestaShop's PrestaShopCollection. Supports only the subset the plugin uses:
- * an optional primary-id "in" filter plus getResults(). Backed by the same in-memory model registry
- * as new Order($id), so collection results stay consistent with single-model lookups in tests.
+ * optional filters on integer fields, plus getResults() and getFirst(). Backed by the same in-memory model
+ * registry as new Order($id), so collection results stay consistent with single-model lookups in tests.
  */
 abstract class MockPsPrestaShopCollection
 {
@@ -34,8 +34,18 @@ abstract class MockPsPrestaShopCollection
     }
 
     /**
-     * Record a filter. Only the primary-id "in" filter the repository relies on is supported; the
-     * field and operator are accepted for signature compatibility but not otherwise interpreted.
+     * Returns the first result, or false when there is none, as PrestaShop does.
+     *
+     * @return false|\ObjectModel
+     */
+    public function getFirst()
+    {
+        return $this->getResults()[0] ?? false;
+    }
+
+    /**
+     * Record a filter on an integer field. A second filter narrows the first one. The operator is accepted for
+     * signature compatibility: each filter matches the models whose field holds one of the values.
      *
      * @param  string $field
      * @param  string $operator
@@ -45,14 +55,26 @@ abstract class MockPsPrestaShopCollection
      */
     public function where(string $field, string $operator, $value): self
     {
-        $this->ids = array_map('intval', (array) $value);
+        $values = array_map('intval', (array) $value);
+
+        $matchingIds = MockPsObjectModels::getByClass($this->className)
+            ->filter(static function (ObjectModel $model) use ($field, $values) {
+                return in_array((int) $model->getAttribute($field), $values, true);
+            })
+            ->map(static function (ObjectModel $model) {
+                return (int) $model->id;
+            })
+            ->values()
+            ->all();
+
+        $this->ids = null === $this->ids ? $matchingIds : array_values(array_intersect($this->ids, $matchingIds));
 
         return $this;
     }
 
     /**
-     * Return the matching models. With an id filter, hydrates each existing id through the same path
-     * as new Order($id) and drops ids that do not exist; without a filter, returns every stored model.
+     * Return the matching models. With a filter, hydrates each matching id through the same path as
+     * new Order($id); without a filter, returns every stored model.
      *
      * @return \ObjectModel[]
      */
