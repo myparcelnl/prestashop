@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.12.1](https://github.com/myparcelnl/prestashop/compare/v5.12.0...v5.12.1) (2026-12-23)
+
+### :bug: Bug Fixes
+
+* **admin:** request capabilities with the weight per label  ([#836](https://github.com/myparcelnl/prestashop/issues/836)) ([0ccdc30](https://github.com/myparcelnl/prestashop/commit/0ccdc305cf9ff4a7c860a2e2df6445466f51f390))
+* **checkout:** use the selected shipping method for the checkout context ([#827](https://github.com/myparcelnl/prestashop/issues/827)) ([6d71f46](https://github.com/myparcelnl/prestashop/commit/6d71f46fd2bf299dde54d0fff49ee9205c2a6001))
+
 ## [5.12.0](https://github.com/myparcelnl/prestashop/compare/v5.11.2...v5.12.0) (2026-12-09)
 
 ### :sparkles: New Features
