@@ -6,6 +6,7 @@ declare(strict_types=1);
 namespace MyParcelNL\PrestaShop\Pdk\Order\Repository;
 
 use Context;
+use Customer;
 use CustomerMessage;
 use CustomerThread;
 use Employee;
@@ -68,9 +69,15 @@ afterEach(function () {
 });
 
 it('adds a note to a new thread of its order, not to the thread with the id of the order', function () {
+    psFactory(Customer::class)
+        ->withId(7)
+        ->withEmail('customer@example.com')
+        ->store();
     psFactory(Order::class)
         ->withId(12)
         ->withIdCustomer(7)
+        ->withIdShop(3)
+        ->withIdLang(2)
         ->store();
 
     // The thread of another order, with the same id as the order of the note.
@@ -89,6 +96,17 @@ it('adds a note to a new thread of its order, not to the thread with the id of t
         ->toBe(7)
         ->and($thread->status)
         ->toBe('closed')
+        // PrestaShop does not save a thread without a language, a contact and a token.
+        ->and($thread->id_lang)
+        ->toBe(2)
+        ->and($thread->id_contact)
+        ->toBe(0)
+        ->and($thread->token)
+        ->toMatch('/^\\w{12}$/')
+        ->and($thread->id_shop)
+        ->toBe(3)
+        ->and($thread->email)
+        ->toBe('customer@example.com')
         ->and(CustomerMessage::all())
         ->toHaveCount(1)
         ->and($message->id_customer_thread)
