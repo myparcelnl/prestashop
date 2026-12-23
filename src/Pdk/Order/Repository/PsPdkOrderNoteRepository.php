@@ -54,8 +54,7 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
     }
 
     /**
-     * Adds the note as a private message to the customer thread of its order. Skips a note that the order already
-     * has: PrestaShop gives each message its own id, so the PDK cannot recognise a note that it added before.
+     * Adds the note as a private message to the customer thread of its order.
      *
      * @param  \MyParcelNL\Pdk\App\Order\Model\PdkOrderNote $note
      *
@@ -72,6 +71,7 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
             throw new RuntimeException(sprintf('Order "%s" could not be found', $note->orderIdentifier));
         }
 
+        // PrestaShop gives each message its own id, so the PDK cannot recognise a note that it added before.
         if ($this->hasMessage($order, (string) $note->note)) {
             return;
         }
