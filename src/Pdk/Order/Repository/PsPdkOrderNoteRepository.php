@@ -198,7 +198,7 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
     }
 
     /**
-     * Returns the id of the customer thread of the order, and creates the thread when the order has none.
+     * Returns the id of the thread of the order and its customer, and creates the thread when there is none.
      *
      * @param  \Order $order
      *
