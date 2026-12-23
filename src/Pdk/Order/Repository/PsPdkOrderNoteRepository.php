@@ -227,7 +227,8 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
         $thread->id_lang     = (int) $order->id_lang;
         $thread->email       = (new Customer((int) $order->id_customer))->email;
         // PrestaShop core opens a new thread as "open". A note is no question from the customer, so it must not
-        // show as an open conversation in the customer service inbox.
+        // show as an open conversation in the customer service inbox. CustomerThreadStatus::CLOSED holds this value,
+        // but that class is not in PrestaShop 1.7.6.
         $thread->status = 'closed';
         $thread->token  = Tools::passwdGen(12);
 
