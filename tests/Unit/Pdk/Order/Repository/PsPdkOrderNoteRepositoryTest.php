@@ -10,11 +10,14 @@ use CustomerMessage;
 use CustomerThread;
 use Employee;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderNoteRepositoryInterface;
+use MyParcelNL\Pdk\App\Order\Model\PdkOrder;
 use MyParcelNL\Pdk\App\Order\Model\PdkOrderNote;
 use MyParcelNL\Pdk\Facade\Pdk;
+use MyParcelNL\PrestaShop\Entity\MyparcelnlOrderData;
 use MyParcelNL\PrestaShop\Tests\Uses\UsesMockPsPdkInstance;
 use Order;
 use RuntimeException;
+use function MyParcelNL\Pdk\Tests\factory;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\PrestaShop\psFactory;
 
@@ -184,6 +187,30 @@ it('adds the same note to an order only once', function () {
         ->toHaveCount(1)
         ->and(array_column(CustomerMessage::getMessagesByOrderId(12), 'message'))
         ->toBe(['Barcode: 3SMYPA000000001', 'Barcode: 3SMYPA000000002']);
+});
+
+it('returns a new note from the notes of its order', function () {
+    psFactory(Order::class)
+        ->withId(12)
+        ->store();
+    factory(MyparcelnlOrderData::class)
+        ->withOrderId(12)
+        ->withData(json_encode([]))
+        ->store();
+
+    /** @var \MyParcelNL\Pdk\App\Order\Contract\PdkOrderNoteRepositoryInterface $repository */
+    $repository = Pdk::get(PdkOrderNoteRepositoryInterface::class);
+    $order      = new PdkOrder(['externalIdentifier' => '12']);
+
+    // Fills the cache of the notes of the order.
+    $before = $repository->getFromOrder($order);
+
+    addNote(12);
+
+    expect($before->all())
+        ->toBeEmpty()
+        ->and($repository->getFromOrder($order)->pluck('note')->all())
+        ->toBe(['Barcode: 3SMYPA000000001']);
 });
 
 it('throws an exception when the order of a note does not exist', function () {
