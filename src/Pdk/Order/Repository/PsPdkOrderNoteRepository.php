@@ -9,6 +9,7 @@ use Customer;
 use CustomerMessage;
 use CustomerThread;
 use DateTimeImmutable;
+use Employee;
 use MyParcelNL\Pdk\App\Order\Collection\PdkOrderNoteCollection;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderRepositoryInterface;
 use MyParcelNL\Pdk\App\Order\Model\PdkOrder;
@@ -75,12 +76,10 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
             return;
         }
 
-        $employee = Context::getContext()->employee;
-
         $customerMessage = new CustomerMessage();
 
         $customerMessage->id_customer_thread = $this->getCustomerThreadId($order);
-        $customerMessage->id_employee        = $employee ? (int) $employee->id : 0;
+        $customerMessage->id_employee        = $this->getAuthorId();
         $customerMessage->message            = $note->note;
         $customerMessage->private            = true;
 
@@ -171,6 +170,30 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
     protected function getKeyPrefix(): string
     {
         return self::class;
+    }
+
+    /**
+     * Returns the id of the employee that PrestaShop shows as the author of a note.
+     *
+     * @return int
+     * @throws \PrestaShopException
+     */
+    private function getAuthorId(): int
+    {
+        $employee = Context::getContext()->employee;
+
+        if ($employee && $employee->id) {
+            return (int) $employee->id;
+        }
+
+        // A webhook has no employee. PrestaShop and the PDK read a message without an employee as a message from
+        // the customer, so such a note gets the first active super admin as its author.
+        $superAdmin = (new PrestaShopCollection(Employee::class))
+            ->where('id_profile', '=', _PS_ADMIN_PROFILE_)
+            ->where('active', '=', 1)
+            ->getFirst();
+
+        return $superAdmin ? (int) $superAdmin->id : 0;
     }
 
     /**

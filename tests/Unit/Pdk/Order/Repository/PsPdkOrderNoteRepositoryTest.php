@@ -8,6 +8,7 @@ namespace MyParcelNL\PrestaShop\Pdk\Order\Repository;
 use Context;
 use CustomerMessage;
 use CustomerThread;
+use Employee;
 use MyParcelNL\Pdk\App\Order\Contract\PdkOrderNoteRepositoryInterface;
 use MyParcelNL\Pdk\App\Order\Model\PdkOrderNote;
 use MyParcelNL\Pdk\Facade\Pdk;
@@ -47,6 +48,16 @@ function createThread(int $orderId, int $customerId, ?int $id = null): CustomerT
     $thread->add();
 
     return $thread;
+}
+
+function createEmployee(int $id, int $profileId, bool $active): void
+{
+    $employee = new Employee();
+
+    $employee->id         = $id;
+    $employee->id_profile = $profileId;
+    $employee->active     = $active;
+    $employee->add();
 }
 
 afterEach(function () {
@@ -118,7 +129,21 @@ it('sets the employee of the context as the author of a note', function () {
     expect(CustomerMessage::first()->id_employee)->toBe(5);
 });
 
-it('adds a note without an employee when the context has none', function () {
+it('sets the first active super admin as the author when the context has no employee', function () {
+    psFactory(Order::class)
+        ->withId(12)
+        ->store();
+
+    createEmployee(2, _PS_ADMIN_PROFILE_, false);
+    createEmployee(3, 4, true);
+    createEmployee(4, _PS_ADMIN_PROFILE_, true);
+
+    addNote(12);
+
+    expect(CustomerMessage::first()->id_employee)->toBe(4);
+});
+
+it('adds a note without an employee when the shop has no active super admin', function () {
     psFactory(Order::class)
         ->withId(12)
         ->store();
