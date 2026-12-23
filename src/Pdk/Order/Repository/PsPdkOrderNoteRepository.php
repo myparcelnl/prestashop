@@ -83,10 +83,11 @@ final class PsPdkOrderNoteRepository extends AbstractPdkOrderNoteRepository
         $customerMessage->message            = $note->note;
         $customerMessage->private            = true;
 
-        $customerMessage->save();
-
-        // The cache of getFromOrder() does not hold the new message.
+        // save() runs the hook that sends the notes of the order to MyParcel. The hook must read the new message, so
+        // the cache of getFromOrder() is cleared first.
         $this->storage->delete($this->getKeyPrefix() . $order->id);
+
+        $customerMessage->save();
     }
 
     /**
