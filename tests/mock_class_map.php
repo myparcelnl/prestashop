@@ -177,6 +177,11 @@ abstract class CustomerThreadCore extends ObjectModel { }
 
 final class CustomerThread extends CustomerThreadCore { }
 
+/** @see \EmployeeCore */
+abstract class EmployeeCore extends ObjectModel { }
+
+final class Employee extends EmployeeCore { }
+
 /** @see \GenderCore */
 abstract class GenderCore extends ObjectModel { }
 
