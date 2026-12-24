@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "05ec12dcfe4852a60603473a655a19a0",
+    "content-hash": "5c33cade36fcb6492808c3b2f4aa50c6",
     "packages": [
         {
             "name": "fruitcake/php-cors",
@@ -410,16 +410,16 @@
         },
         {
             "name": "laravel/serializable-closure",
-            "version": "v1.3.7",
+            "version": "1.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/serializable-closure.git",
-                "reference": "4f48ade902b94323ca3be7646db16209ec76be3d"
+                "reference": "38c220b38bacdb9f83eb5d60de07908a9553ebc4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/serializable-closure/zipball/4f48ade902b94323ca3be7646db16209ec76be3d",
-                "reference": "4f48ade902b94323ca3be7646db16209ec76be3d",
+                "url": "https://api.github.com/repos/laravel/serializable-closure/zipball/38c220b38bacdb9f83eb5d60de07908a9553ebc4",
+                "reference": "38c220b38bacdb9f83eb5d60de07908a9553ebc4",
                 "shasum": ""
             },
             "require": {
@@ -467,20 +467,20 @@
                 "issues": "https://github.com/laravel/serializable-closure/issues",
                 "source": "https://github.com/laravel/serializable-closure"
             },
-            "time": "2024-11-14T18:34:49+00:00"
+            "time": "2026-06-03T15:28:10+00:00"
         },
         {
             "name": "myparcelnl/pdk",
-            "version": "5.3.6",
+            "version": "5.3.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/myparcelnl/pdk.git",
-                "reference": "a2974421de29e7423250a6a98773d5e7384f02f4"
+                "reference": "f93481fd21ca04a379e212fe69cda47e9ca44699"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/a2974421de29e7423250a6a98773d5e7384f02f4",
-                "reference": "a2974421de29e7423250a6a98773d5e7384f02f4",
+                "url": "https://api.github.com/repos/myparcelnl/pdk/zipball/f93481fd21ca04a379e212fe69cda47e9ca44699",
+                "reference": "f93481fd21ca04a379e212fe69cda47e9ca44699",
                 "shasum": ""
             },
             "require": {
@@ -528,9 +528,9 @@
             "homepage": "https://myparcel.nl",
             "support": {
                 "issues": "https://github.com/myparcelnl/pdk/issues",
-                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.6"
+                "source": "https://github.com/myparcelnl/pdk/tree/v5.3.8"
             },
-            "time": "2026-12-10T16:12:48+00:00"
+            "time": "2026-12-22T09:26:06+00:00"
         },
         {
             "name": "myparcelnl/sdk",
