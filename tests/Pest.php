@@ -29,6 +29,7 @@ const _MYSQL_ENGINE_     = 'InnoDB';
 const _PS_MODE_DEV_      = false;
 const _PS_VERSION_       = '8.0.0';
 const _PS_USE_SQL_SLAVE_ = false;
+const _PS_ADMIN_PROFILE_  = 1;
 
 uses(TestCase::class)->in(__DIR__);
 
