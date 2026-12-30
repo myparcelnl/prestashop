@@ -13,6 +13,28 @@ abstract class MockPsTools extends BaseMock
     private static $values = [];
 
     /**
+     * @param  int $length
+     *
+     * @return string
+     */
+    public static function passwdGen(int $length = 8): string
+    {
+        return str_repeat('a', $length);
+    }
+
+    /**
+     * Escapes the characters that PrestaShop escapes in the plain text of a message.
+     *
+     * @param  string $html
+     *
+     * @return string
+     */
+    public static function purifyHTML(string $html): string
+    {
+        return htmlspecialchars($html, ENT_NOQUOTES);
+    }
+
+    /**
      * @return array
      */
     public static function getAllValues(): array
