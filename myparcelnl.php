@@ -27,16 +27,20 @@ use function MyParcelNL\PrestaShop\bootPdk;
 
 defined('_PS_VERSION_') or exit();
 
+// Stop before vendor/ loads on a PHP version below the one in composer.json: that version may not parse the code in it.
+if (PHP_VERSION_ID < 80300) {
+    require_once __DIR__ . '/src/UnsupportedPhpVersion.php';
+
+    return;
+}
+
 require_once __DIR__ . '/vendor/autoload.php';
 
 // During an upgrade PrestaShop loads the autoloader of the old version before it replaces the files, so the
-// require above does nothing. Give that autoloader the new class map. Not on an unsupported PHP version: the
-// upgrade then fails, and PrestaShop disables the module.
-if (PHP_VERSION_ID >= 80300) {
-    ClassLoader::getRegisteredLoaders()[__DIR__ . DIRECTORY_SEPARATOR . 'vendor']->addClassMap(
-        require __DIR__ . '/vendor/composer/autoload_classmap.php'
-    );
-}
+// require above does nothing. Give that autoloader the new class map.
+ClassLoader::getRegisteredLoaders()[__DIR__ . DIRECTORY_SEPARATOR . 'vendor']->addClassMap(
+    require __DIR__ . '/vendor/composer/autoload_classmap.php'
+);
 
 /**
  * @final

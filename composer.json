@@ -27,6 +27,7 @@
   },
   "config": {
     "prepend-autoloader": false,
+    "platform-check": false,
     "platform": {
       "php": "8.3"
     },
