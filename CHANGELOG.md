@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.12.2](https://github.com/myparcelnl/prestashop/compare/v5.12.1...v5.12.2) (2026-12-30)
+
+### :bug: Bug Fixes
+
+* fix multi-label export, mailbox in checkout and a 422 error on return labels ([#837](https://github.com/myparcelnl/prestashop/issues/837)) ([55d888b](https://github.com/myparcelnl/prestashop/commit/55d888bf027e025c30006360d22fb604e63062e0))
+
 ## [5.12.1](https://github.com/myparcelnl/prestashop/compare/v5.12.0...v5.12.1) (2026-12-23)
 
 ### :bug: Bug Fixes
