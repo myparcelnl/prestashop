@@ -1,9 +1,8 @@
 # PrestaShop MyParcel Module
 
 [![Latest stable release](https://img.shields.io/github/v/release/myparcelnl/prestashop?labelColor=white&label=Latest%20release)](https://github.com/myparcelnl/prestashop/releases/latest)
-[![Latest release candidate release](https://img.shields.io/github/v/release/myparcelnl/prestashop?filter=*-rc.*)](https://myparcelnl.github.io/github-release-linker?repo=myparcelnl/prestashop&tag=beta)
-![Supported PrestaShop Version](https://img.shields.io/badge/Prestashop-%3E%3D1.7.8.0-gray?labelColor=DF0067&logo=prestashop)
-![Supported PHP Version](https://img.shields.io/badge/PHP-%3E=7.4-B0B3D6?labelColor=white&logo=php)
+![Supported PrestaShop Version](https://img.shields.io/badge/Prestashop-%3E%3D8.2-gray?labelColor=DF0067&logo=prestashop)
+![Supported PHP Version](https://img.shields.io/badge/PHP-%3E=8.3-B0B3D6?labelColor=white&logo=php)
 
 ## Introduction
 
@@ -11,10 +10,21 @@ This module allows you to seamlessly integrate [the MyParcel services] into your
 
 ## Requirements
 
-- PrestaShop 1.7.8.0 or higher, including 8.0 and up
-- PHP 7.4 or higher
+- PHP 8.3 or higher
+- PrestaShop 9.x (highly recommended), or PrestaShop 8.2.x with best-effort support
 
-> :warning: Older 1.7.x versions may work, but are not officially tested or supported.
+### PrestaShop 8.2.x
+
+PrestaShop does not officially support PHP 8.3 on PrestaShop 8.2.x. We support this combination on a best-effort basis:
+
+- The PrestaShop core works, but it triggers PHP deprecation messages. Exclude these messages from the error level in your `php.ini`:
+
+  ```ini
+  error_reporting = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED
+  ```
+
+- Other modules may not work on PHP 8.3. Test your shop on PHP 8.3 before you upgrade the MyParcel module.
+- We fix bugs in the MyParcel module on PrestaShop 8.2. We do not fix problems in PrestaShop 8.2 or in other modules that come from running them on PHP 8.3 or newer, or bugs that occur in unsupported PHP versions.
 
 ## Important notice about third-party checkouts
 
@@ -39,6 +49,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 ## Running PDK console commands
 
 This module is built on the [MyParcel PDK](https://github.com/myparcelnl/pdk). With the PDK linked locally for development (`pdk-dev on`, see [Testing your changes in a plugin](https://github.com/myparcelnl/pdk#testing-your-changes-in-a-plugin) in the PDK README) **and its dependencies installed** (run `composer install` in the linked PDK repo), you can run any PDK console command from the module root:
+
 ```sh
 composer console <command>
 ```

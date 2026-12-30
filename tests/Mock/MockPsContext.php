@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MyParcelNL\PrestaShop\Tests\Mock;
 
-use Configuration;
 use DI\ContainerBuilder;
 use Link;
 use MyParcelNL\PrestaShop\Tests\Bootstrap\Contract\StaticMockInterface;
+use PrestaShop\PrestaShop\Adapter\Configuration;
 use Smarty;
 use stdClass;
 use function DI\get;
@@ -50,7 +50,9 @@ abstract class MockPsContext extends BaseMock implements StaticMockInterface
 
         $this->link     = new Link();
         $this->smarty   = new Smarty();
-        $this->language = new \Language(1);
+
+        $this->language     = new \Language(1);
+        $this->language->id = 1;
 
         $this->cart = new \Cart();
         $this->cart->id = 1;

@@ -11,7 +11,7 @@ use MyParcelNL\PrestaShop\Entity\MyparcelnlOrderShipment;
  */
 final class PsOrderShipmentRepository extends AbstractPsObjectRepository
 {
-    protected $entity = MyparcelnlOrderShipment::class;
+    protected string $entity = MyparcelnlOrderShipment::class;
 
     /**
      * A shipment is identified by its shipmentId (the entity's primary key), so the inherited

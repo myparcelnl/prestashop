@@ -24,10 +24,7 @@ use Throwable;
  */
 class BatchEntityMigrator
 {
-    /**
-     * @var \MyParcelNL\Pdk\Settings\Contract\PdkSettingsRepositoryInterface
-     */
-    private $settingsRepository;
+    private PdkSettingsRepositoryInterface $settingsRepository;
 
     public function __construct(PdkSettingsRepositoryInterface $settingsRepository)
     {

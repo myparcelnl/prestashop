@@ -49,7 +49,7 @@ function rows(): PsProductSettingsRepository
  *
  * @return array{0: int, 1: array}
  */
-function visit(callable $callback = null, int $batchSize = 500): array
+function visit(?callable $callback = null, int $batchSize = 500): array
 {
     $seen = [];
 

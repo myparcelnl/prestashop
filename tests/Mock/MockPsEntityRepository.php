@@ -55,7 +55,7 @@ class MockPsEntityRepository extends \Doctrine\ORM\EntityRepository
      *
      * @return \MyParcelNL\Pdk\Base\Support\Collection<T>
      */
-    public function findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null): Collection
+    public function findBy(array $criteria, ?array $orderBy = null, $limit = null, $offset = null): Collection
     {
         return MockPsEntities::getByClass($this->entity)
             ->filter(
@@ -87,7 +87,7 @@ class MockPsEntityRepository extends \Doctrine\ORM\EntityRepository
      *
      * @return null|object
      */
-    public function findOneBy(array $criteria, array $orderBy = null): ?object
+    public function findOneBy(array $criteria, ?array $orderBy = null): ?object
     {
         return $this->findBy($criteria, $orderBy)
             ->first();

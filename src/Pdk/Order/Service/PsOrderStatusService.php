@@ -12,10 +12,7 @@ use OrderState;
 
 final class PsOrderStatusService implements OrderStatusServiceInterface
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsOrderServiceInterface
-     */
-    private $psOrderService;
+    private PsOrderServiceInterface $psOrderService;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Contract\PsOrderServiceInterface $psOrderService

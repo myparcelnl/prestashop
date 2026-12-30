@@ -21,7 +21,6 @@ use function MyParcelNL\Pdk\Tests\factory;
 use function MyParcelNL\Pdk\Tests\usesShared;
 use function MyParcelNL\PrestaShop\psFactory;
 use function MyParcelNL\PrestaShop\setupAccountAndCarriers;
-use function Spatie\Snapshots\assertMatchesJsonSnapshot;
 
 usesShared(new UsesMockPsPdkInstance());
 
@@ -106,22 +105,20 @@ it('migrates order shipments to pdk', function (array $orderLabels) {
 
     expect($psOrderShipments->count())->toBe(count($matchingOrderLabels));
 
-    assertMatchesJsonSnapshot(
-        json_encode(
-            $pdkOrder->shipments
-                ->values()
-                ->map(function (Shipment $shipment) {
-                    // Set dates to a fixed value to prevent snapshot mismatches
-                    $shipment->updated = new DateTime('2099-01-01 00:00:00');
+    expect(
+        $pdkOrder->shipments
+            ->values()
+            ->map(function (Shipment $shipment) {
+                // Set dates to a fixed value to prevent snapshot mismatches
+                $shipment->updated = new DateTime('2099-01-01 00:00:00');
 
-                    return $shipment;
-                })
-                ->toStorableArray()
-        )
-    );
+                return $shipment;
+            })
+            ->toStorableArray()
+    )->toMatchSnapshot();
 })->with([
     'single shipment' => [
-        'input' => [
+        'orderLabels' => [
             [
                 'id_order'        => 1,
                 'id_order_label'  => 1,
@@ -139,7 +136,7 @@ it('migrates order shipments to pdk', function (array $orderLabels) {
     ],
 
     'multiple shipments' => [
-        'input' => [
+        'orderLabels' => [
             [
                 'id_order'        => 1,
                 'id_order_label'  => 1,

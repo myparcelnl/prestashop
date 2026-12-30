@@ -33,9 +33,6 @@ final class PsLogger extends AbstractLogger
      */
     private static array $loggers = [];
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\FileSystemInterface
-     */
     private FileSystemInterface $fileSystem;
 
     /**

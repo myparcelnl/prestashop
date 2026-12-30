@@ -62,7 +62,7 @@ abstract class MockPsOrder extends ObjectModel
      * @return bool
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function setCurrentState(int $state, int $idEmployee = null): bool
+    public function setCurrentState(int $state, ?int $idEmployee = null): bool
     {
         $this->setAttribute('current_state', $state);
 

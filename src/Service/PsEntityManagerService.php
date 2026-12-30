@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace MyParcelNL\PrestaShop\Service;
 
+use Doctrine\ORM\EntityManagerInterface;
 use MyParcelNL\Pdk\Facade\Logger;
 use MyParcelNL\Pdk\Facade\Pdk;
 use Throwable;
 
 final class PsEntityManagerService
 {
-    /**
-     * @var \Doctrine\ORM\EntityManager
-     */
-    private $entityManager;
+    private EntityManagerInterface $entityManager;
 
     public function __construct()
     {

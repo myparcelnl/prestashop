@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Composer\Autoload\ClassLoader;
 use MyParcelNL\Pdk\Base\Pdk as PdkInstance;
 use MyParcelNL\Pdk\Base\PdkBootstrapper;
 use MyParcelNL\Pdk\Facade\Installer;
@@ -26,7 +27,20 @@ use function MyParcelNL\PrestaShop\bootPdk;
 
 defined('_PS_VERSION_') or exit();
 
+// Stop before vendor/ loads on a PHP version below the one in composer.json: that version may not parse the code in it.
+if (PHP_VERSION_ID < 80300) {
+    require_once __DIR__ . '/src/UnsupportedPhpVersion.php';
+
+    return;
+}
+
 require_once __DIR__ . '/vendor/autoload.php';
+
+// During an upgrade PrestaShop loads the autoloader of the old version before it replaces the files, so the
+// require above does nothing. Give that autoloader the new class map.
+ClassLoader::getRegisteredLoaders()[__DIR__ . DIRECTORY_SEPARATOR . 'vendor']->addClassMap(
+    require __DIR__ . '/vendor/composer/autoload_classmap.php'
+);
 
 /**
  * @final
@@ -71,7 +85,7 @@ class MyParcelNL extends CarrierModule
         $this->displayName            = 'MyParcel';
         $this->description            = 'MyParcel';
         $this->tab                    = 'AdminParentShipping';
-        $this->ps_versions_compliancy = ['min' => '1.7.6', 'max' => '9.99.99'];
+        $this->ps_versions_compliancy = ['min' => '8.2.0', 'max' => '9.99.99'];
 
         $this->registerTabs();
 

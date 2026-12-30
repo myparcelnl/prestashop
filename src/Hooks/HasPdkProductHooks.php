@@ -119,14 +119,14 @@ trait HasPdkProductHooks
         $html = Frontend::renderProductSettings($product);
 
         // PS9 strips data-pdk-context via HTMLPurifier; use a placeholder and flush the real
-        // component from displayBackOfficeFooter (see HasPdkRenderHooks). PS 1.7/8 render the
+        // component from displayBackOfficeFooter (see HasPdkRenderHooks). PS 8 renders the
         // hook output raw, so emit it inline — the footer-flush mechanism doesn't work on
         // PS8 product page V1 anyway (hook fires after the legacy footer; stash is still empty).
         //
         // TODO: migrate to actionProductFormBuilderModifier for native PS9 form integration.
         if (
             version_compare(_PS_VERSION_, '9.0.0', '>=')
-            && strpos($html, 'data-pdk-context') !== false
+            && str_contains($html, 'data-pdk-context')
             && preg_match('/id="([^"]+)"/', $html, $idMatch)
         ) {
             PendingProductSettings::set($html);

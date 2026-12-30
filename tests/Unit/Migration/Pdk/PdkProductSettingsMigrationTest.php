@@ -78,7 +78,7 @@ it('migrates product settings to pdk', function (array $productConfigurations, a
     );
 })->with([
     'all options' => [
-        'rows' => [
+        'productConfigurations' => [
             ['id_product' => 1, 'name' => 'MYPARCELNL_AGE_CHECK', 'value' => '1'],
             ['id_product' => 1, 'name' => 'MYPARCELNL_CUSTOMS_CODE', 'value' => '123'],
             ['id_product' => 1, 'name' => 'MYPARCELNL_CUSTOMS_FORM', 'value' => 'Add'],
@@ -105,22 +105,22 @@ it('migrates product settings to pdk', function (array $productConfigurations, a
     ],
 
     'changes country of origin "AF" to inherit' => [
-        'rows'   => [['id_product' => 1, 'name' => 'MYPARCELNL_CUSTOMS_ORIGIN', 'value' => 'AF']],
+        'productConfigurations'   => [['id_product' => 1, 'name' => 'MYPARCELNL_CUSTOMS_ORIGIN', 'value' => 'AF']],
         'result' => [],
     ],
 
     'large format: 1' => [
-        'rows'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '1']],
+        'productConfigurations'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '1']],
         'result' => [(new LargeFormatDefinition())->getProductSettingsKey() => TriStateService::DISABLED],
     ],
 
     'large format: 2' => [
-        'rows'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '2']],
+        'productConfigurations'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '2']],
         'result' => [(new LargeFormatDefinition())->getProductSettingsKey() => TriStateService::ENABLED],
     ],
 
     'large format: 3' => [
-        'rows'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '3']],
+        'productConfigurations'   => [['id_product' => 1, 'name' => 'MYPARCELNL_PACKAGE_FORMAT', 'value' => '3']],
         'result' => [],
     ],
 ]);

@@ -3,10 +3,10 @@
     "isDeliverable": false,
     "name": "Test product",
     "price": {
-        "amount": 0,
+        "amount": 100000,
         "currency": "EUR"
     },
-    "weight": 234,
+    "weight": 1,
     "length": 0,
     "width": 0,
     "height": 0,

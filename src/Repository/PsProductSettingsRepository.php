@@ -11,5 +11,5 @@ use MyParcelNL\PrestaShop\Entity\MyparcelnlProductSettings;
  */
 final class PsProductSettingsRepository extends AbstractPsObjectRepository
 {
-    protected $entity = MyparcelnlProductSettings::class;
+    protected string $entity = MyparcelnlProductSettings::class;
 }

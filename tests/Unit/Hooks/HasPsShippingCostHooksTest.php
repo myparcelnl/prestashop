@@ -112,7 +112,7 @@ it('calculates shipping costs', function (CartFactory $cartFactory, array $deliv
             return psFactory(Cart::class)->withCarrier($psCarrier);
         },
         [],
-        'cost' => 2.95,
+        'addedCost' => 2.95,
     ],
 
     'carrier with linked myparcel carrier and delivery options in values' => [
@@ -137,14 +137,14 @@ it('calculates shipping costs', function (CartFactory $cartFactory, array $deliv
 
             return psFactory(Cart::class)->withCarrier($psCarrier);
         },
-        'values' => [
+        'deliveryOptions' => [
             DeliveryOptions::CARRIER          => RefCapabilitiesSharedCarrierV2::POSTNL,
             DeliveryOptions::DELIVERY_TYPE    => ShipmentDefsDeliveryOptionsDeliveryNameV2::STANDARD,
             DeliveryOptions::SHIPMENT_OPTIONS => [
                 (new SignatureDefinition())->getShipmentOptionsKey() => true,
             ],
         ],
-        'cost'   => 5.4,
+        'addedCost'   => 5.4,
     ],
 ]);
 
@@ -205,11 +205,11 @@ it(
 
             return psFactory(Cart::class)->withCarrier($psCarrier);
         },
-        'values' => [
+        'deliveryOptions' => [
             DeliveryOptions::CARRIER       => RefCapabilitiesSharedCarrierV2::POSTNL,
             DeliveryOptions::DELIVERY_TYPE => ShipmentDefsDeliveryOptionsDeliveryNameV2::STANDARD,
         ],
-        'cost'   => 2.95,
+        'addedCost'   => 2.95,
     ],
 
     'carrier with linked myparcel carrier and delivery options in values' => [
@@ -234,13 +234,13 @@ it(
 
             return psFactory(Cart::class)->withCarrier($psCarrier);
         },
-        'values' => [
+        'deliveryOptions' => [
             DeliveryOptions::CARRIER          => RefCapabilitiesSharedCarrierV2::POSTNL,
             DeliveryOptions::DELIVERY_TYPE    => ShipmentDefsDeliveryOptionsDeliveryNameV2::STANDARD,
             DeliveryOptions::SHIPMENT_OPTIONS => [
                 (new SignatureDefinition())->getShipmentOptionsKey() => true,
             ],
         ],
-        'cost'   => 5.4,
+        'addedCost'   => 5.4,
     ],
 ]);

@@ -34,11 +34,7 @@ final class DoctrineEntityRegistrar
         }
 
         $entityDir = Pdk::getAppInfo()->path . 'src/Entity';
-        $reader    = new AnnotationReader(new DocParser());
-
-        if (class_exists(PsrCachedReader::class)) {
-            $reader = new PsrCachedReader($reader, new ArrayAdapter());
-        }
+        $reader    = new PsrCachedReader(new AnnotationReader(new DocParser()), new ArrayAdapter());
 
         $driverChain->addDriver(
             new AnnotationDriver($reader, [$entityDir]),

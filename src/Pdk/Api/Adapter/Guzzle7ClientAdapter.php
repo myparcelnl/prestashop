@@ -12,10 +12,7 @@ use MyParcelNL\Pdk\Api\Response\ClientResponse;
 
 final class Guzzle7ClientAdapter implements ClientAdapterInterface
 {
-    /**
-     * @var \GuzzleHttp\Client
-     */
-    private $client;
+    private Client $client;
 
     /**
      * @param  \GuzzleHttp\Client $client
@@ -35,7 +32,7 @@ final class Guzzle7ClientAdapter implements ClientAdapterInterface
      */
     public function doRequest(string $httpMethod, string $uri, array $options = []): ClientResponseInterface
     {
-        $method = strtolower($httpMethod);
+        $method = strtoupper($httpMethod);
 
         $requestOptions = array_filter([
             RequestOptions::HEADERS => $options['headers'] ?? null,

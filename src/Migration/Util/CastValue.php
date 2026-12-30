@@ -20,25 +20,13 @@ final class CastValue implements ValueModifierInterface
     public const CAST_STRING    = 'string';
     public const CAST_TRI_STATE = 'tristate';
 
-    /**
-     * @var string
-     */
-    private $castType;
+    private string $castType;
 
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface
-     */
-    private $currencyService;
+    private CurrencyServiceInterface $currencyService;
 
-    /**
-     * @var bool
-     */
-    private $optional;
+    private bool $optional;
 
-    /**
-     * @var \MyParcelNL\Pdk\Types\Contract\TriStateServiceInterface
-     */
-    private $triStateService;
+    private TriStateServiceInterface $triStateService;
 
     public function __construct(string $castType, bool $optional = false)
     {

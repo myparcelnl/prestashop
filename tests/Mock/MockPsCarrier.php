@@ -46,7 +46,7 @@ abstract class MockPsCarrier extends ObjectModel
      * @return \Carrier
      * @see \CarrierCore::getCarrierByReference()
      */
-    public static function getCarrierByReference(int $reference, int $id_lang = null): ?Carrier
+    public static function getCarrierByReference(int $reference, ?int $id_lang = null): ?Carrier
     {
         $found = Arr::first(
             static::getCarriers(),

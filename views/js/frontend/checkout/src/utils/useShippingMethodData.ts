@@ -15,7 +15,7 @@ export const useShippingMethodData = (): StoredShippingMethodData => {
 
   carrierData.forEach((carrier) => {
     // PS 9 (Hummingbird): radio input is inside .delivery-option__item ancestor
-    // PS 1.7/8 (Classic): radio input is a sibling of the extra content container
+    // PS 8 (Classic): radio input is a sibling of the extra content container
     const $item = carrier.row.closest('.delivery-option__item, .delivery-option');
     const $checkbox = $item.length
       ? $item.find('input[type="radio"][name^="delivery_option"]')

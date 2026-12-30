@@ -22,24 +22,18 @@ abstract class AbstractPsObjectRepository implements PsObjectRepositoryInterface
     /**
      * @var class-string<T>
      */
-    protected $entity;
+    protected string $entity;
 
-    /**
-     * @var \Doctrine\ORM\EntityManager
-     */
-    protected $entityManager;
+    protected ?\Doctrine\ORM\EntityManagerInterface $entityManager = null;
 
-    /**
-     * @var \Doctrine\ORM\EntityRepository
-     */
-    protected $entityRepository;
+    protected ?\Doctrine\ORM\EntityRepository $entityRepository = null;
 
     /**
      * Lazy-loads the entity manager. PrestaShop 9 registers module Doctrine entities at Symfony container compilation
      * time via ModulesDoctrineCompilerPass. During first install the module is not yet registered, so eagerly resolving
      * the entity manager in the constructor would fail with a missing namespace error.
      */
-    protected function getEntityManager(): \Doctrine\ORM\EntityManager
+    protected function getEntityManager(): \Doctrine\ORM\EntityManagerInterface
     {
         if (! $this->entityManager) {
             $this->entityManager = Pdk::get('ps.entityManager');

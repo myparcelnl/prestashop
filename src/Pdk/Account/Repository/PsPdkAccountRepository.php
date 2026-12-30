@@ -16,10 +16,7 @@ final class PsPdkAccountRepository extends AbstractPdkAccountRepository
 {
     private const STORAGE_KEY_ACCOUNT = 'data_account';
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Configuration\Contract\PsConfigurationServiceInterface
-     */
-    private $configurationService;
+    private PsConfigurationServiceInterface $configurationService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface                             $storage

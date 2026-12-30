@@ -18,10 +18,7 @@ abstract class AbstractPsMigration implements MigrationInterface
     public const LEGACY_TABLE_DELIVERY_SETTINGS     = 'myparcelnl_delivery_settings';
     public const LEGACY_TABLE_PRODUCT_CONFIGURATION = 'myparcelnl_product_configuration';
 
-    /**
-     * @var \Db
-     */
-    protected $db;
+    protected Db $db;
 
     public function __construct()
     {
@@ -62,7 +59,7 @@ abstract class AbstractPsMigration implements MigrationInterface
      * @return \MyParcelNL\Pdk\Base\Support\Collection
      * @throws \PrestaShopDatabaseException
      */
-    protected function getAllRows(string $from, callable $callback = null): Collection
+    protected function getAllRows(string $from, ?callable $callback = null): Collection
     {
         $query = new DbQuery();
         $query

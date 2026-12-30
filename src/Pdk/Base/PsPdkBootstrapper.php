@@ -196,7 +196,6 @@ class PsPdkBootstrapper extends PdkBootstrapper
     private function resolvePrestaShopServices(): array
     {
         return [
-            'ps.version'   => value(_PS_VERSION_),
             'ps.container' => factory(function () {
                 return Pdk::get('moduleInstance')
                     ->getContainer();

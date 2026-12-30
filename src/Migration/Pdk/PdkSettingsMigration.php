@@ -50,15 +50,9 @@ final class PdkSettingsMigration extends AbstractPsPdkMigration
         'saturdayCutoffTime',
     ];
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Pdk\Settings\Repository\PsPdkSettingsRepository
-     */
-    private $pdkSettingsRepository;
+    private PsPdkSettingsRepository $pdkSettingsRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Migration\Util\DataMigrator
-     */
-    private $valueMigrator;
+    private DataMigrator $valueMigrator;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Pdk\Settings\Repository\PsPdkSettingsRepository $pdkSettingsRepository

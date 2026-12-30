@@ -13,10 +13,9 @@ use Doctrine\ORM\Mapping as ORM;
 trait HasJsonData
 {
     /**
-     * @var string
      * @ORM\Column(name="data", type="text", nullable=false)
      */
-    private $data;
+    private ?string $data = null;
 
     /**
      * @return array

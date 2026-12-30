@@ -7,6 +7,7 @@ namespace MyParcelNL\PrestaShop\Tests\Mock;
 use MyParcelNL\Pdk\Base\Support\Collection;
 use MyParcelNL\PrestaShop\Tests\Bootstrap\Contract\StaticMockInterface;
 use MyParcelNL\Sdk\Support\Str;
+use WeakMap;
 
 abstract class MockItems implements StaticMockInterface
 {
@@ -14,6 +15,13 @@ abstract class MockItems implements StaticMockInterface
      * @var Collection<Collection>
      */
     private static $items;
+
+    /**
+     * Ids of the objects that cannot hold an id themselves, because their class does not declare the property.
+     *
+     * @var null|\WeakMap<object, int>
+     */
+    private static ?WeakMap $ids = null;
 
     /**
      * @param  object $object
@@ -24,11 +32,13 @@ abstract class MockItems implements StaticMockInterface
     {
         $byClass = self::getByClass(get_class($object));
 
-        if (isset($object->id) && $byClass->has($object->id)) {
+        $id      = self::getId($object);
+
+        if (null !== $id && $byClass->has($id)) {
             return false;
         }
 
-        $object->id = self::getOrCreateId($object);
+        self::setId($object, self::getOrCreateId($object));
 
         static::update($object);
 
@@ -78,7 +88,7 @@ abstract class MockItems implements StaticMockInterface
     {
         return static::getByClass($class)
             ->first(function (object $item) use ($id) {
-                return $item->id === $id;
+                return self::getId($item) === $id;
             });
     }
 
@@ -93,9 +103,18 @@ abstract class MockItems implements StaticMockInterface
             ->get(Str::lower($class), new Collection());
     }
 
+    /**
+     * Get the id of a stored object, also when its class does not declare an id.
+     */
+    public static function getId(object $object): ?int
+    {
+        return $object->id ?? self::$ids[$object] ?? null;
+    }
+
     public static function reset(): void
     {
         static::$items = new Collection();
+        self::$ids     = null;
     }
 
     /**
@@ -125,12 +144,18 @@ abstract class MockItems implements StaticMockInterface
      */
     protected static function getOrCreateId(object $object): int
     {
-        if (isset($object->id)) {
-            return $object->id;
+        return self::getId($object) ?? self::getByClass(get_class($object))->count() + 1;
+    }
+
+    private static function setId(object $object, int $id): void
+    {
+        if (property_exists($object, 'id') || method_exists($object, '__set')) {
+            $object->id = $id;
+
+            return;
         }
 
-        $byClass = self::getByClass(get_class($object));
-
-        return $byClass->count() + 1;
+        self::$ids          ??= new WeakMap();
+        self::$ids[$object] = $id;
     }
 }

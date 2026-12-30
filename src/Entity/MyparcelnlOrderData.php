@@ -19,17 +19,15 @@ class MyparcelnlOrderData extends AbstractEntity implements EntityWithTimestamps
     use HasJsonData;
 
     /**
-     * @var string
      * @ORM\Column(name="notes", type="text", nullable=true)
      */
-    private $notes;
+    private ?string $notes = null;
 
     /**
-     * @var int
      * @ORM\Id
      * @ORM\Column(name="order_id", type="integer")
      */
-    private $orderId;
+    private ?int $orderId = null;
 
     public static function getTable(): string
     {

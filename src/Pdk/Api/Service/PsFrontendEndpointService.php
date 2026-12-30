@@ -10,10 +10,7 @@ use MyParcelNL\PrestaShop\Router\Contract\PsRouterServiceInterface;
 
 final class PsFrontendEndpointService extends AbstractFrontendEndpointService
 {
-    /**
-     * @var string
-     */
-    private $baseUrl;
+    private string $baseUrl;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Router\Contract\PsRouterServiceInterface $psRouterService

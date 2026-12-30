@@ -21,25 +21,13 @@ use Product as PsProduct;
 
 class PsPdkProductRepository extends AbstractPdkPdkProductRepository
 {
-    /**
-     * @var \MyParcelNL\Pdk\Base\Contract\CurrencyServiceInterface
-     */
-    private $currencyService;
+    private CurrencyServiceInterface $currencyService;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Service\PsProductService
-     */
     private PsProductService $psProductService;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsProductSettingsRepository
-     */
-    private $psProductSettingsRepository;
+    private PsProductSettingsRepository $psProductSettingsRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Pdk\Base\Service\PsWeightService
-     */
-    private $weightService;
+    private PsWeightService $weightService;
 
     /**
      * @param  \MyParcelNL\Pdk\Storage\Contract\StorageInterface             $storage

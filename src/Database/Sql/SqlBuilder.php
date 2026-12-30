@@ -8,9 +8,6 @@ use MyParcelNL\PrestaShop\Database\Sql\Contract\SqlBuilderInterface;
 
 abstract class SqlBuilder implements SqlBuilderInterface
 {
-    /**
-     * @var string
-     */
     private string $table;
 
     /**

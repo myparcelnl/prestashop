@@ -24,15 +24,9 @@ final class PsInstallerService extends InstallerService
 {
     private const VERSION_PRE_PDK = '1.999.0';
 
-    /**
-     * @var \MyParcelNL
-     */
-    private $module;
+    private \MyParcelNL $module;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsCarrierServiceInterface
-     */
-    private $psCarrierService;
+    private PsCarrierServiceInterface $psCarrierService;
 
     /**
      * @param  \MyParcelNL\Pdk\Settings\Contract\PdkSettingsRepositoryInterface $settingsRepository

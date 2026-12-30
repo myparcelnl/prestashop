@@ -72,10 +72,8 @@ it('installs: registers hooks', function () {
         'displayAdminAfterHeader',
         'displayAdminEndContent',
         'displayHeader',
-        'displayAdminOrderLeft',
         'displayAdminOrderMainBottom',
         'displayAdminProductsExtra',
-        'displayCarrierList',
         'actionOrderGridDefinitionModifier',
         'actionOrderGridPresenterModifier',
         'actionProductUpdate',
@@ -93,9 +91,8 @@ it('installs: installs tabs', function () {
     expect(MockPsObjectModels::getByClass(Tab::class))->toBeEmpty();
     Installer::install($module);
 
-    $this->assertMatchesJsonSnapshot(
-        json_encode((new Collection(MockPsObjectModels::getByClass(Tab::class)))->toArray(Arrayable::SKIP_NULL))
-    );
+    expect((new Collection(MockPsObjectModels::getByClass(Tab::class)))->toArray(Arrayable::SKIP_NULL))
+        ->toMatchSnapshot();
 });
 
 it('installs: doesn\'t add same tab twice', function () {

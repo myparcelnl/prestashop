@@ -22,15 +22,9 @@ final class PdkCarrierMigration extends AbstractPsPdkMigration
         'dhl'       => 'DHL',
     ];
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsCarrierMappingRepository
-     */
-    private $psCarrierMappingRepository;
+    private PsCarrierMappingRepository $psCarrierMappingRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Contract\PsCarrierServiceInterface
-     */
-    private $psCarrierService;
+    private PsCarrierServiceInterface $psCarrierService;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Repository\PsCarrierMappingRepository $psCarrierMappingRepository

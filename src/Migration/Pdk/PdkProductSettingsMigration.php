@@ -27,15 +27,9 @@ use MyParcelNL\Sdk\Support\Collection;
 
 final class PdkProductSettingsMigration extends AbstractPsPdkMigration
 {
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsProductSettingsRepository
-     */
-    private $productSettingsRepository;
+    private PsProductSettingsRepository $productSettingsRepository;
 
-    /**
-     * @var DataMigrator
-     */
-    private $valueMigrator;
+    private DataMigrator $valueMigrator;
 
     /**
      * @param  \MyParcelNL\PrestaShop\Repository\PsProductSettingsRepository $productSettingsRepository

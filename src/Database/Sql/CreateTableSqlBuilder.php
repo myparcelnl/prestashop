@@ -9,17 +9,11 @@ final class CreateTableSqlBuilder extends SqlBuilder
     public const NOT_NULL = 'NOT NULL';
     public const NULL     = 'NULL';
 
-    private $columns = [];
+    private array $columns = [];
 
-    /**
-     * @var array
-     */
-    private $primary = [];
+    private array $primary = [];
 
-    /**
-     * @var array
-     */
-    private $unique = [];
+    private array $unique = [];
 
     public function build(): string
     {

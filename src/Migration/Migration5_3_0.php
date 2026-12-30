@@ -21,40 +21,19 @@ use Throwable;
 
 final class Migration5_3_0 extends AbstractPsPdkMigration
 {
-    /**
-     * @var \MyParcelNL\Pdk\App\Account\Contract\PdkAccountRepositoryInterface
-     */
-    private $accountRepository;
+    private PdkAccountRepositoryInterface $accountRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsCarrierMappingRepository
-     */
-    private $carrierMappingRepository;
+    private PsCarrierMappingRepository $carrierMappingRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsCartDeliveryOptionsRepository
-     */
-    private $cartDeliveryOptionsRepository;
+    private PsCartDeliveryOptionsRepository $cartDeliveryOptionsRepository;
 
-    /**
-     * @var \MyParcelNL\Pdk\Carrier\Repository\CarrierCapabilitiesRepository
-     */
-    private $carrierCapabilitiesRepository;
+    private CarrierCapabilitiesRepository $carrierCapabilitiesRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderDataRepository
-     */
-    private $orderDataRepository;
+    private PsOrderDataRepository $orderDataRepository;
 
-    /**
-     * @var \MyParcelNL\PrestaShop\Repository\PsOrderShipmentRepository
-     */
-    private $orderShipmentRepository;
+    private PsOrderShipmentRepository $orderShipmentRepository;
 
-    /**
-     * @var \MyParcelNL\Pdk\Settings\Contract\PdkSettingsRepositoryInterface
-     */
-    private $settingsRepository;
+    private PdkSettingsRepositoryInterface $settingsRepository;
 
     public function __construct(
         PdkSettingsRepositoryInterface    $settingsRepository,

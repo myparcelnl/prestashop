@@ -40,7 +40,7 @@ return new class extends AbstractTimestampedMigration {
             return;
         }
 
-        $shop = $account ? $account->shops->first() : null;
+        $shop = $account?->shops->first();
 
         if (! $shop) {
             Logger::debug('No account or shop available; skipping carrier capabilities refresh.');
