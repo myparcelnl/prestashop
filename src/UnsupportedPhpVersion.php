@@ -12,8 +12,7 @@ declare(strict_types=1);
 class MyParcelNL extends CarrierModule
 {
     /**
-     * Sets what PrestaShop shows in the module list, and disables the module when it was active. An upgrade has already
-     * replaced the files at that point, so the module cannot keep running.
+     * Sets what PrestaShop shows in the module list. Shop visitors also run this, so it must not change anything.
      */
     public function __construct()
     {
@@ -28,12 +27,6 @@ class MyParcelNL extends CarrierModule
 
         // PrestaShop shows the last error when install() or enable() returns false.
         $this->_errors[] = self::getPhpVersionMessage();
-
-        if ($this->active) {
-            $this->disable();
-            // PrestaShop 8.2 keeps loading a disabled module from its cache until the cache is cleared.
-            Tools::clearSf2Cache();
-        }
     }
 
     /**
@@ -86,7 +79,8 @@ class MyParcelNL extends CarrierModule
     }
 
     /**
-     * Stops an upgrade before PrestaShop registers the new version, so it can still run on a supported PHP version.
+     * Stops an upgrade before PrestaShop registers the new version, so it can still run on a supported PHP version. The
+     * new files are already in place at that point, so this also disables the module.
      *
      * @param  string $moduleName
      * @param  string $moduleVersion
@@ -96,6 +90,14 @@ class MyParcelNL extends CarrierModule
      */
     protected static function loadUpgradeVersionList($moduleName, $moduleVersion, $registeredVersion): bool
     {
+        // Without true, the module stays active when it is also enabled in a shop that is not selected.
+        self::getInstanceByName($moduleName)->disable(true);
+
+        // PrestaShop 8.2 keeps loading vendor/ of a disabled module from the module lists in these cache files.
+        // Tools::clearSf2Cache() does not always delete them: Symfony skips a cache that is as new as the request.
+        Tools::deleteFile(_PS_CACHE_DIR_ . 'FrontContainer.php');
+        Tools::deleteFile(_PS_CACHE_DIR_ . 'WebserviceContainer.php');
+
         throw new PrestaShopException(self::getPhpVersionMessage());
     }
 
